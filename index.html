@@ -1,1 +1,71 @@
-index initial
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LekkerSwot — Progress Reports</title>
+<style>
+:root {
+  --ink: #0E3B2E; --ink-soft: #4A6358; --cream: #F7F5EF; --card: #FFFFFF;
+  --border: #E3E0D5; --lime: #C8F169; --lime-deep: #6B8F1E;
+  --shadow: 0 1px 2px rgba(14,59,46,0.06), 0 8px 24px rgba(14,59,46,0.06);
+}
+:root[data-theme="dark"] {
+  --ink: #EDF3EF; --ink-soft: #A9C2B4; --cream: #0B1F19; --card: #12291F;
+  --border: #234436; --lime: #C8F169; --lime-deep: #C8F169;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #EDF3EF; --ink-soft: #A9C2B4; --cream: #0B1F19; --card: #12291F;
+    --border: #234436; --lime: #C8F169; --lime-deep: #C8F169;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 700px; margin: 0 auto; padding: 56px 24px 96px; }
+.eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--lime-deep); margin: 0 0 10px;
+}
+h1 {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 40px); font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.01em; margin: 0 0 28px; text-wrap: balance;
+}
+.report-list { display: flex; flex-direction: column; gap: 14px; }
+.report-card {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow);
+  text-decoration: none; color: inherit; transition: transform .12s ease;
+}
+.report-card:hover { transform: translateY(-1px); }
+.report-date {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--lime-deep); margin: 0 0 6px;
+}
+.report-headline {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 19px; font-weight: 700; margin: 0 0 6px; color: var(--ink);
+}
+.report-sub { color: var(--ink-soft); font-size: 14px; margin: 0; }
+footer {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+  color: var(--ink-soft); font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow">LekkerSwot</p>
+  <h1>Progress reports</h1>
+  <div class="report-list"><a class="report-card" href="reports/2026-07-11.html"><p class="report-date">11 July 2026</p><p class="report-headline">Two days, three shipped milestones</p><p class="report-sub">11 July 2026 — covering the last two days of work on the app and server</p></a></div>
+  <footer>Published automatically after each push. Internal engineering detail lives in the handover documentation.</footer>
+</div>
+</body>
+</html>

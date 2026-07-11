@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LekkerSwot — Progress Report, 11 July 2026</title>
+<style>
+  :root {
+    --ink: #0E3B2E;
+    --ink-soft: #4A6358;
+    --cream: #F7F5EF;
+    --card: #FFFFFF;
+    --border: #E3E0D5;
+    --lime: #C8F169;
+    --lime-deep: #6B8F1E;
+    --gold: #B3821F;
+    --gold-bg: #FBF1DC;
+    --lime-bg: #EEF9D6;
+    --shadow: 0 1px 2px rgba(14,59,46,0.06), 0 8px 24px rgba(14,59,46,0.06);
+    /* Brand panel: always the deep forest surface, deliberately fixed
+       across both themes rather than inverting with --ink. */
+    --surface-deep: #0E3B2E;
+    --on-deep: #F7F5EF;
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #EDF3EF;
+    --ink-soft: #A9C2B4;
+    --cream: #0B1F19;
+    --card: #12291F;
+    --border: #234436;
+    --lime: #C8F169;
+    --lime-deep: #C8F169;
+    --gold: #E8C46A;
+    --gold-bg: #2B2311;
+    --lime-bg: #1C2E14;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #EDF3EF;
+      --ink-soft: #A9C2B4;
+      --cream: #0B1F19;
+      --card: #12291F;
+      --border: #234436;
+      --lime: #C8F169;
+      --lime-deep: #C8F169;
+      --gold: #E8C46A;
+      --gold-bg: #2B2311;
+      --lime-bg: #1C2E14;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lime-deep);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin: 0 0 40px;
+  }
+
+  .headline-card {
+    background: var(--surface-deep);
+    color: var(--on-deep);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 44px;
+    box-shadow: var(--shadow);
+  }
+
+  .headline-card p {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 19px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .headline-card strong { color: var(--lime); }
+
+  section { margin-bottom: 44px; }
+
+  h2 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .section-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lime-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 + .lede {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin: 0 0 18px;
+  }
+
+  p { margin: 0 0 14px; max-width: 62ch; }
+  p:last-child { margin-bottom: 0; }
+
+  ul { margin: 0; padding: 0 0 0 20px; }
+  li { margin-bottom: 10px; max-width: 60ch; }
+  li:last-child { margin-bottom: 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .status-table td {
+    padding: 12px 4px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .status-table tr:first-child td { border-top: none; padding-top: 0; }
+  .status-table tr:last-child td { padding-bottom: 0; }
+  .status-table td:first-child { color: var(--ink); font-weight: 600; width: 62%; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .chip.done { background: var(--lime-bg); color: var(--lime-deep); }
+  .chip.hold { background: var(--gold-bg); color: var(--gold); }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+  .next-list li::marker { color: var(--lime-deep); }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding: 40px 18px 72px; }
+    .headline-card { padding: 22px; }
+    .card { padding: 18px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow">LekkerSwot · Progress Report</p>
+  <h1>Two days, three shipped milestones</h1>
+  <p class="subtitle">11 July 2026 — covering the last two days of work on the app and server</p>
+
+  <div class="headline-card">
+    <p>The redesigned learner experience is <strong>fully live</strong>, a serious login bug is <strong>fixed and confirmed</strong>, and the rewards system now runs on <strong>real, permanent data</strong> instead of a placeholder.</p>
+  </div>
+
+  <section>
+    <h2><span class="section-num">01</span> The redesigned app experience</h2>
+    <p class="lede">Home, Study, Chat, Progress, and League screens rebuilt to the new design.</p>
+    <ul>
+      <li>Daily quests, streaks, XP levels, and a badge collection are all live for learners.</li>
+      <li>We compared the finished build against the original design brief line by line and caught several pieces that had been missed the first time — a celebration animation when a learner finishes their daily quests, a rewarding "+XP" pop-up the moment points are earned, a proper badge collection screen, a richer league leaderboard with a podium for the top 3, and a shop where XP can be spent on heart refills or streak protection.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="section-num">02</span> Critical fix: blank screen after login</h2>
+    <p class="lede">Some learners could sign in but then saw nothing — no error, just a blank screen.</p>
+    <p>We traced this to a small configuration mistake in how the app loads its English/Afrikaans text, which caused a silent crash the moment the app tried to show its main navigation. It's fixed, the reporting user confirmed it works on their own phone, and we added an automatic check specifically so this exact mistake can't slip through again unnoticed.</p>
+  </section>
+
+  <section>
+    <h2><span class="section-num">03</span> Real rewards system, not a placeholder</h2>
+    <p class="lede">XP, hearts, streaks, and quests used to live only in the server's short-term memory — now they're permanent.</p>
+    <ul>
+      <li>Previously, all of that data would silently reset every time the server restarted, and quest progress wasn't tracked from real activity at all — it was placeholder data.</li>
+      <li>Now, asking the tutor a question or answering a practice question genuinely counts toward that day's quests, quest rewards pay out automatically the moment they're earned, and finishing every quest for the day unlocks a bonus reward — claimable once per day.</li>
+      <li>We proved this end-to-end on the live server itself: created a real test account, answered real questions, and confirmed the rewards paid out correctly — not just in a test environment.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="section-num">·</span> Current status</h2>
+    <div class="card">
+      <table class="status-table">
+        <tr><td>App redesign (Engagement Build)</td><td><span class="chip done"><span class="dot"></span>Complete</span></td></tr>
+        <tr><td>Login crash</td><td><span class="chip done"><span class="dot"></span>Fixed &amp; confirmed</span></td></tr>
+        <tr><td>Rewards system (XP / streaks / quests)</td><td><span class="chip done"><span class="dot"></span>Live</span></td></tr>
+        <tr><td>Server deployment</td><td><span class="chip done"><span class="dot"></span>Live &amp; verified</span></td></tr>
+        <tr><td>Internal test build</td><td><span class="chip done"><span class="dot"></span>Available</span></td></tr>
+        <tr><td>Public release — Google Play Store</td><td><span class="chip hold"><span class="dot"></span>On hold</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="section-num">·</span> What's next</h2>
+    <ul class="next-list">
+      <li><strong>Google Play Store submission</strong> is the main remaining milestone — intentionally on hold until we're ready to point our production web address at the live server, secure it properly, and set the app's official release signature. None of that needs doing until we're actually ready to submit.</li>
+      <li><strong>Streak auto-tracking</strong> is a smaller, known gap — flagged for later, not urgent.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Generated periodically to keep stakeholders updated in plain terms. Full engineering detail lives in the internal handover documentation.
+  </footer>
+</div>
+</body>
+</html>
